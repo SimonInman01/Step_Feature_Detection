@@ -1,0 +1,12 @@
+# Client and sample data: never published
+data/
+Step Converter/
+out/
+tools/jobs.local.json
+# The catalogue lives in its own (private) repository: clone it into catalogue/
+catalogue/
+# Session notes
+STEP file feature recognition and storage*.md
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,17 @@
+{
+ "jobs": [
+  {
+   "name": "Job A",
+   "step_glob": "data/job_a/STEP/*.stp",
+   "nc_dir": "data/job_a/NC",
+   "floor": 0.91
+  },
+  {
+   "name": "Job C",
+   "step_glob": "data/job_c/STEP/*.stp",
+   "nc_dir": "data/job_c/NC",
+   "floor": 0.83,
+   "slow": true
+  }
+ ]
+}
