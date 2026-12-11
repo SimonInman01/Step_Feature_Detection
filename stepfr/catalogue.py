@@ -69,7 +69,9 @@ def _choose(cands, tol, cat):
         return None, "none", [], []
     inside = [c for c in cands if c[0] <= tol + 1e-9]
     if not inside:
-        return min(cands, key=lambda c: max([c[0]] + [abs(c[4])] if c[4] is not None else [c[0]])), "size", [], []
+        # nearest on size alone, preferring the chosen country's products: a radius
+        # mismatch is reported with it, never used to pick a worse-sized "nearest"
+        return min(cands, key=lambda c: (round(c[0], 2), cat.preference(c[1]))), "size", [], []
     best_size = min(c[0] for c in inside)
     fits = lambda c: c[4] is not None and abs(c[4]) <= tol + 1e-9
     unknown = lambda c: c[4] is None

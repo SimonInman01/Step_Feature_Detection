@@ -60,6 +60,14 @@ def primary_name(names, country):
     return None
 
 
+def any_primary_name(names):
+    """First country's own name, e.g. 'W30X99' for a US-only product."""
+    for part in (names or "").split(";"):
+        if ":" in part:
+            return part.split(":", 1)[1].strip()
+    return None
+
+
 PROPS = [("r", "Radius 1"), ("r_inner", "Radius 2"), ("flange_slope_pct", "Flange slope"),
          ("gauge_w1", "Hole gauge w1"), ("gauge_w2", "Hole gauge w2"), ("gauge_w3", "Hole gauge w3"),
          ("area_mm2", "Area"), ("surface_mm2_per_mm", "Surface per metre")]
@@ -154,7 +162,8 @@ def main():
         h, b = g(r, "h / OD / long leg (mm)"), g(r, "b / short leg (mm)")
         ts, tg = g(r, "ts / wall (mm)"), g(r, "tg (mm)")
         countries = [c.strip() for c in str(g(r, "Applied to (country codes)") or "").split(",") if c.strip()]
-        name = primary_name(g(r, "Primary name in each country"), a.country) or g(r, "Global name")
+        names = g(r, "Primary name in each country")
+        name = primary_name(names, a.country) or any_primary_name(names) or g(r, "Global name")
         e = {"name": name, "code": code, "product": g(r, "Product code"), "global_name": g(r, "Global name"),
              "group": group, "process": process, "countries": countries,
              "review": g(r, "Review flag") or None, "standard": g(r, "Standard"), "source": "Master_Library"}

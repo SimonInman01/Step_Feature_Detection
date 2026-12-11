@@ -142,9 +142,8 @@ def write(header, blocks, comments=()):
                    ("weight_per_m", 3), ("paint_per_m", 3),
                    ("web_start_cut", 3), ("web_end_cut", 3), ("flange_start_cut", 3), ("flange_end_cut", 3)):
         out.append(num(float(header.get(k, 0.0) or 0.0), dec, 11))
-    out.append("")
-    out.append("")
-    out.append("")
+    for i in range(4):                  # text info 1-4 (DSTV ST fields 21-24), as Tekla writes them
+        out.append("  " + str(header.get("text%d" % (i + 1), "")).rstrip() if header.get("text%d" % (i + 1)) else "")
     for code, lines in blocks:
         out.append(code)
         out.extend(lines)
